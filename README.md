@@ -6,12 +6,16 @@ This project demonstrates hands-on experience administering a simulated corporat
 
 I configured Microsoft Entra ID, Exchange Online, Microsoft Intune, and Microsoft 365 administrative services to practice common Tier 1 and Tier 2 IT support responsibilities.
 
-The lab includes user provisioning, license management, security groups, MFA policy configuration, shared mailbox administration, device enrollment, compliance troubleshooting, password resets, and employee onboarding/offboarding.
+The lab includes user provisioning, license management, security groups, MFA policy configuration, shared mailbox administration, device enrollment, compliance troubleshooting, password resets, employee onboarding/offboarding, and Teams, SharePoint, and OneDrive administration.
 
 **Environment:** Microsoft 365 Business Premium Trial  
 **Organization:** NovaTech Solutions  
 **Tenant:** `novatechhelpdesk.onmicrosoft.com`  
 **Device:** Windows 11 Pro on Oracle VirtualBox
+
+**Section 10 environment:** Microsoft 365 Business Premium Trial  
+**Organization:** Northstar Information Systems  
+**Tenant:** `northstarnis26.onmicrosoft.com`
 
 ## Technologies Used
 
@@ -20,6 +24,9 @@ The lab includes user provisioning, license management, security groups, MFA pol
 - Microsoft Exchange Online
 - Microsoft Intune
 - Microsoft Defender Antivirus
+- Microsoft Teams Admin Center
+- SharePoint Online Admin Center
+- OneDrive for Business
 - Conditional Access
 - Microsoft Authenticator
 - Windows 11 Pro
@@ -245,6 +252,83 @@ Simulated offboarding the same fictional employee by:
 
 ![License Removal](screenshots/30-Employee-License-Removal.png)
 
+## 10. Teams, SharePoint & OneDrive Administration
+
+This section uses a second tenant, `northstarnis26.onmicrosoft.com`, for **Northstar Information Systems**, the company in my on-premises home lab, because the original NovaTech trial expired.
+
+Moved Northstar's four departments into Microsoft 365 collaboration tools: bulk user import, a team for each department with channels, guest and external access rules, least-privilege SharePoint sharing, OneDrive settings, and a deleted-file recovery ticket.
+
+### Microsoft 365 Admin Center
+![Admin Center](lab5-screenshots/lab5-01-admin-center-home.png)
+
+### Bulk User Import (CSV)
+Imported 8 users across IT, HR, Finance and Sales from a CSV file, with **Microsoft 365 Business Premium** licenses assigned during the import. The temporary passwords were not captured.
+
+| Department | Manager (team owner) | Staff (team member) |
+|---|---|---|
+| IT | Priya Nair | Daniel Carter |
+| HR | Emily Brooks | James Wilson |
+| Finance | Marcus Reed | Olivia Chen |
+| Sales | Kevin Patel | Maria Lopez |
+
+![Active Users](lab5-screenshots/lab5-02-active-users.png)
+
+### Department Teams
+Created a **private** team for each department (NIS-IT, NIS-HR, NIS-Finance, NIS-Sales), with the manager as owner and staff as members.
+
+![Teams List](lab5-screenshots/lab5-03-teams-list.png)
+
+### Channels
+- NIS-IT: `Help Desk Tickets` (standard) and `Admins Only` (**private**)
+- NIS-HR: `Onboarding`
+- NIS-Sales: `Leads`
+
+A private channel is visible only to the people added to it, and it gets its own separate SharePoint site.
+
+![IT Channels](lab5-screenshots/lab5-04-it-channels.png)
+
+### Guest Access
+**Guest access:** an outside person (such as a vendor) is *added into* a team and gets a guest account. I set it explicitly to **On** instead of relying on the service default.
+
+![Guest Access](lab5-screenshots/lab5-05-guest-access.png)
+
+### External Access
+**External access** (federation) lets users *chat and meet* with other organizations without adding anyone to the tenant.
+- Allowed domains: **contoso.com only** (an approved partner)
+- Unmanaged (personal) Teams accounts: **Off**
+
+![External Access](lab5-screenshots/lab5-06-external-access.png)
+
+### SharePoint Sites Created by Teams
+Every team creates a Microsoft 365 Group, which comes with a SharePoint site. Files shared in Teams are stored there. NIS-IT shows **1 channel site**, which is the private channel's separate site.
+
+![SharePoint Active Sites](lab5-screenshots/lab5-07-sharepoint-active-sites.png)
+
+### Org-Wide Sharing Policy
+| Setting | Value |
+|---|---|
+| SharePoint external sharing | New and existing guests |
+| OneDrive external sharing | Existing guests |
+| Default link type | Specific people |
+
+"Anyone" links are disabled because they work without a sign-in and can be forwarded freely.
+
+![Sharing Policy](lab5-screenshots/lab5-08-sharepoint-sharing-policy.png)
+
+### Least Privilege for Sensitive Sites
+A site's settings can be stricter than the org-wide policy, but never looser. **HR and Finance** are restricted to **people in the organization only**, while IT and Sales still allow guests.
+
+![Site Sharing Restricted](lab5-screenshots/lab5-09-site-sharing-restricted.png)
+
+### OneDrive Settings
+- Default storage limit: **100 GB** (the license allows 1 TB; increases are requested per user)
+- Deleted user OneDrive retention: **90 days** (time to recover files after an employee leaves)
+
+### Help Desk Ticket: Restore a Deleted File
+A user deleted `NIS-Help-Desk-Procedures.docx`. I restored it from the **OneDrive Recycle bin** and confirmed it was back in My files. Deleted files stay in the recycle bin for **93 days**, and an admin can often still recover them from the second-stage recycle bin after that.
+
+![OneDrive Recycle Bin](lab5-screenshots/lab5-10-onedrive-recycle-bin.png)
+
 ## Skills Demonstrated
 
 - Microsoft 365 Administration
@@ -261,6 +345,10 @@ Simulated offboarding the same fictional employee by:
 - Microsoft Defender Security Intelligence Updates
 - Employee Onboarding and Offboarding
 - IT Help Desk Password Resets
+- Bulk User Import (CSV)
+- Microsoft Teams Administration (teams, private channels, guest and external access)
+- SharePoint Online Administration (sharing policies, least privilege)
+- OneDrive Administration (storage, retention, file recovery)
 - Technical Troubleshooting and Documentation
 
 ## Project Outcome
@@ -270,3 +358,5 @@ Successfully built a cloud-based Microsoft 365 IT administration lab using Micro
 Provisioned fictional employee accounts, configured identity and access management policies, managed shared mailboxes and distribution lists, enrolled a Windows 11 device, and resolved an actual Microsoft Intune compliance issue.
 
 Completed hands-on employee onboarding, offboarding, and password reset procedures to demonstrate practical IT Help Desk and cloud administration skills.
+
+Extended the lab with Microsoft 365 collaboration administration: built department Teams with private channels, controlled guest and external access, enforced least-privilege SharePoint sharing for sensitive departments, configured OneDrive storage and retention, and recovered a user's deleted file.
